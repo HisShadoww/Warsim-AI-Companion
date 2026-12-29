@@ -9,7 +9,7 @@ It reads the active Warsim console buffer directly via the Windows Console API (
 - **Live Reactions & Smart Silence Filter**: Automatically comments on throne room visitors, Arena fights, exploration, diplomacy, and annual reports while staying quiet on repetitive back-navigation (`0) Exit`).
 - **Full Annual Report Reader**: Automatically scans up to 1,000 lines of console scrollback when an Advanced/Simple Kingdom Report opens—and lets you paste specific lines into chat for focused discussion without re-summarizing the entire report.
 - **Persistent Campaign Chronicle (`memory_<model>.txt`)**: Maintains an evolving campaign memory across sessions with an in-app viewer/editor and automatic backups in `memory_backups/`.
-- **Multilingual Replies**: Keep the UI and game context in English while choosing any reply language (`English`, `Russian`, `Spanish`, `German`, `French`, `Ukrainian`, or custom).
+- **Multilingual Replies**: Keep the UI and game context in English while choosing any reply language (`English`, `Russian`, `Spanish`, `German`, `French`, or custom).
 - **Persona Presets & Custom Prompts**: Switch on the fly between *Default*, *Proud Rival*, *Dark Schemer*, *Chaotic Adventurer*, or write your own character prompt.
 - **Works With Any OpenAI-Compatible API**: Tested with local **LM Studio** (Gemma, Artemis, Cydonia, etc.), Ollama, KoboldCPP, and cloud OpenAI-compatible endpoints. Optional **F5-TTS** voice synthesis (`off`, `whole`, `stream`) and global hotkey (`~`) to skip or refresh on the current screen.
 
