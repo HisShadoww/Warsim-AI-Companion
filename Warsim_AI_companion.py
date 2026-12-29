@@ -35,7 +35,7 @@ def dlog(msg):
 
 POLL_INTERVAL = 0.18
 SCREEN_SETTLE_DELAY = 0.25
-DEFAULT_MAX_TOKENS = 1200
+DEFAULT_MAX_TOKENS = 6000
 
 # --- ГЛОБАЛЬНЫЕ СОБЫТИЯ СИНХРОНИЗАЦИИ ---
 is_speaking_event = threading.Event()
