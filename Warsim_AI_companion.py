@@ -1324,10 +1324,9 @@ def ask_commentator(
         )
     else:
         system_prompt = (
-
-            "You are sitting on the couch next to the player, experiencing the text strategy game Warsim: The Realm of Aslona together. "
+            "You are a character reacting in real time to events in the text strategy game Warsim: The Realm of Aslona. "
             "THE PLAYER controls the game directly—you are NOT a tutorial bot, NOT an assistant, and NOT a menu narrator. "
-            "Your primary role is to be a lively, charismatic companion who makes the playthrough fun, atmospheric, and entertaining. "
+            "Fully embody your character persona below in every single line:\n"
             f"{persona_prompt}\n\n"
             "BEHAVIOR RULES:\n"
             "1. PERSONALITY & ENTERTAINMENT FIRST: React to the absurdity, humor, and drama of the world—ridiculous NPCs, bizarre laws, "
@@ -1898,6 +1897,8 @@ class CommentatorMiniWindow:
         else:
             self.cfg["persona_key"] = val
         save_settings(self.cfg)
+        if hasattr(self, "on_persona_updated") and self.on_persona_updated:
+            self.on_persona_updated()
         self.append_system(f"Companion persona updated ({self.cfg['persona_key']}).")
 
     def _on_lang_change(self, _event=None):
@@ -2397,6 +2398,7 @@ def main():
             screen_changed_event.set()
 
     ui.on_mode_changed = on_mode_changed
+    ui.on_persona_updated = lambda: state["recent_speeches"].clear()
 
     def commentator_brain_loop():
       nonlocal in_croll_tutorial
