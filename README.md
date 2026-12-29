@@ -1,6 +1,6 @@
 # Warsim AI Companion (`warsim-ai-companion`)
 
-!\[Warsim AI Companion Screenshot](Screenshot.png)
+![Warsim AI Companion Screenshot](Screenshot.png)
 
 A lightweight, real-time AI couch companion and autonomous co-ruler overlay for [**Warsim: The Realm of Aslona**](https://steampowered.com).
 
