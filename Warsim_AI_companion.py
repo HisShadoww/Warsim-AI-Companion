@@ -1,4 +1,5 @@
 import os
+import shutil
 import re
 import time
 import json
@@ -697,21 +698,22 @@ def extract_screen_title(screen_text):
     return "Game Screen"
 
 
-def is_boring_screen(clean_screen, prev_screen):
-    """Быстрый авто-фильтр пустых или технических экранов, где комментарий не нужен."""
+def is_boring_screen(clean_screen, prev_screen, play_mode="companion"):
+    """Filters active world-generation screens (both modes) and repetitive root menu returns (Companion mode)."""
     low = clean_screen.lower()
 
+    # Wait while Warsim is actively generating the world and hasn't reached 'Press any key' yet
     if ("generating " in low or "loadtip:" in low) and "press any key" not in low:
         return True
 
-    meaningful_lines = [ln.strip() for ln in clean_screen.splitlines() if ln.strip()]
-    if len(meaningful_lines) <= 1:
-        return True
-
-    # Если игрок вышел из подменю назад в главный экран королевства
-    if prev_screen and ("kingdom menu" in low or "0) end current year" in low):
-        if "kingdom menu" not in prev_screen.lower():
+    if play_mode == "companion":
+        meaningful_lines = [ln.strip() for ln in clean_screen.splitlines() if ln.strip()]
+        if len(meaningful_lines) <= 1:
             return True
+
+        if prev_screen and ("kingdom menu" in low or "0) end current year" in low):
+            if "kingdom menu" not in prev_screen.lower():
+                return True
 
     return False
 
@@ -1239,6 +1241,16 @@ def parse_commentator_reply(raw_reply, current_memory):
     ask_user_val = get_tag("ask_user", "false").lower() == "true"
 
     memory_val = get_tag("memory", current_memory).strip()
+    # Удаляем случайные копии технических блоков YearTracker из <memory>, оставляя авторскую хронику модели без ограничений по длине
+    for sys_hdr in (
+        "=== KINGDOM STATE",
+        "=== ACTIVE LOCATION MAP",
+        "=== RECENT ACTIONS",
+        "=== WARSIM REFERENCE",
+        "=== CAMPAIGN CHRONICLE"
+    ):
+        if sys_hdr in memory_val:
+            memory_val = memory_val.split(sys_hdr)[0].strip()
     if not memory_val:
         memory_val = current_memory
 
@@ -2429,7 +2441,7 @@ def main():
                 state["commented_screen"] = cur_screen
                 continue
 
-            if not pending_user and play_mode == "companion" and has_uncommented_screen and is_boring_screen(cur_screen, state["prev_screen"]):
+            if not pending_user and has_uncommented_screen and is_boring_screen(cur_screen, state["prev_screen"], play_mode):
                 state["commented_screen"] = cur_screen
                 dlog("brain_loop: экран отфильтрован как скучный (is_boring_screen=True)")
                 continue
