@@ -545,6 +545,7 @@ def load_settings():
                 defaults.update(json.load(f))
         except Exception:
             pass
+    defaults["play_mode"] = "companion"
     return defaults
 
 
@@ -2428,7 +2429,7 @@ def main():
                 state["commented_screen"] = cur_screen
                 continue
 
-            if not pending_user and has_uncommented_screen and is_boring_screen(cur_screen, state["prev_screen"]):
+            if not pending_user and play_mode == "companion" and has_uncommented_screen and is_boring_screen(cur_screen, state["prev_screen"]):
                 state["commented_screen"] = cur_screen
                 dlog("brain_loop: экран отфильтрован как скучный (is_boring_screen=True)")
                 continue
